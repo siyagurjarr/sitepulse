@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* SitePulse theme: gray scale is flipped for dark mode, blue becomes violet */
+@theme {
+  --color-gray-50: #241a3d;
+  --color-gray-100: #2a1f47;
+  --color-gray-200: #382b5a;
+  --color-gray-300: #4b3c72;
+  --color-gray-500: #a99fc4;
+  --color-gray-600: #bbb2d3;
+  --color-gray-700: #d3cce6;
+  --color-gray-900: #f5f2ff;
+  --color-blue-100: #2e2150;
+  --color-blue-500: #9d74f7;
+  --color-blue-600: #8250e8;
+  --color-blue-700: #6d3bd1;
+}
+
+body {
+  font-family: "Sora", system-ui, sans-serif;
+  color: #f5f2ff;
+  background: #120b22;
+  color-scheme: dark;
+}
+
+.topbar { background: #1a1130; border-bottom: 1px solid #382b5a; }
+.bg-white { background: #1c1432; border: 1px solid #33264f; }
+.from-gray-50 { --tw-gradient-from: #1b1131; }
+.to-white { --tw-gradient-to: #120b22; }
+.bg-red-50 { background: #3a1626; }
+input, select, textarea { background: #24193f; color: #f5f2ff; border-color: #4b3c72; }
+
+.ring {
+  width: 7rem; height: 7rem; flex-shrink: 0; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: radial-gradient(#1c1432 60%, transparent 61%),
+    conic-gradient(#34d399 calc(var(--p) * 1%), #382b5a 0);
+}
+
+/* Glass login and signup */
+.auth-page {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; margin-top: 0; padding: 3rem 0;
+  background: linear-gradient(45deg, #1a0d24, #3b2147 55%, #8a6488);
+}
+.auth-page::before, .auth-page::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%;
+}
+.auth-page::before {
+  width: 16rem; height: 16rem; left: calc(50% - 20rem); bottom: 4%;
+  background: radial-gradient(circle at 70% 30%, #e0b8ff, #7c5cd6 45%, #32145e);
+}
+.auth-page::after {
+  width: 12rem; height: 12rem; left: calc(50% + 8rem); top: 8%;
+  background: radial-gradient(circle at 70% 40%, #ffded6, #e59a8d 55%, #7d3f45);
+}
+.auth-page .bg-white {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+}
